@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arqsyah Clothing — Modern Clothing for Everyone | Sample Store</title>
+  <meta name="description" content="Arqsyah Clothing is a sample clothing storefront: shop women, men, kids, outerwear and accessories from one dashboard. Prices in MYR.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-bar" id="announceBar"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="logo js-logo" aria-label="Store home">Arqsyah <em>Clothing</em></a>
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Search dresses, coats, bags…" aria-label="Search products">
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="wishlistBtn" aria-label="Show wishlist">♡ <span class="badge" id="wishCount">0</span></button>
+        <button class="icon-btn" id="cartBtn" aria-label="Open cart">Bag <span class="badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="eyebrow" id="heroEyebrow">Autumn / Winter Collection</p>
+        <h1 id="heroTitle">Dress in <em>earth</em> &amp; light.</h1>
+        <p class="hero-sub" id="heroSub">Considered pieces in natural fabrics — for women, men and kids. Explore every category from one place.</p>
+        <a href="#shop" class="btn btn-primary">Shop the collection</a>
+      </div>
+    </section>
+
+    <section class="perks container" aria-label="Store benefits">
+      <div><strong>Free shipping</strong><span id="perkShip">On orders over RM 300</span></div>
+      <div><strong>30-day returns</strong><span>Easy, no questions</span></div>
+      <div><strong>Natural fabrics</strong><span>Linen, wool, cotton</span></div>
+      <div><strong>Secure checkout</strong><span>Demo only</span></div>
+    </section>
+
+    <section class="shop container" id="shop">
+      <div class="section-head">
+        <h2>Shop Dashboard</h2>
+        <p>Switch between categories instantly — everything in one view.</p>
+      </div>
+
+      <div class="dashboard">
+        <aside class="sidebar" aria-label="Categories">
+          <h3>Categories</h3>
+          <nav class="cat-list" id="catList"></nav>
+          <div class="filter-block">
+            <h3>Sort by</h3>
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+          <div class="filter-block">
+            <h3>Max price: <span id="priceVal">RM 900</span></h3>
+            <input type="range" id="priceRange" min="100" max="900" step="10" value="900" aria-label="Maximum price">
+          </div>
+        </aside>
+
+        <div class="products-area">
+          <div class="stats" id="stats"></div>
+          <div class="cat-tabs" id="catTabs"></div>
+          <div class="result-info" id="resultInfo"></div>
+          <div class="grid" id="productGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner container">
+      <div>
+        <p class="eyebrow">Newsletter</p>
+        <h2 id="newsTitle">Get 10% off your first order</h2>
+        <form id="newsForm" class="news-form">
+          <input type="email" id="newsEmail" placeholder="Your email address" required aria-label="Email address">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><span class="logo js-logo">Arqsyah <em>Clothing</em></span><p id="footNote">Sample store created for marketing purposes.</p></div>
+      <div><h4>Shop</h4><p id="footCats">Women · Men · Kids · Outerwear · Accessories</p></div>
+      <div><h4>Help</h4><p id="footContact">Shipping · Returns · Contact</p></div>
+    </div>
+    <p class="copy" id="copyLine">© 2026 Arqsyah Clothing — Demo website. Products are not for sale.</p>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="drawer-head"><h3>Your Bag</h3><button class="close" data-close aria-label="Close">✕</button></div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="total"><span>Subtotal</span><strong id="cartTotal">RM 0</strong></div>
+      <button class="btn btn-primary full" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout -->
+  <div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="checkout-wrap">
+      <div class="checkout-top">
+        <a href="#" class="logo js-logo" data-close-checkout>Arqsyah <em>Clothing</em></a>
+        <button class="btn-link" data-close-checkout>← Back to shop</button>
+      </div>
+      <div id="checkoutBody">
+        <form id="checkoutForm" class="checkout-grid" novalidate>
+          <div class="co-main">
+            <ol class="steps"><li class="on">Details</li><li class="on">Payment</li><li id="stepDone">Confirmation</li></ol>
+
+            <fieldset class="co-card">
+              <legend>1. Contact information</legend>
+              <div class="f-row">
+                <label>Full name<input type="text" id="fName" autocomplete="name" placeholder="e.g. Ahmad Arqsyah" required></label>
+                <label>Phone number<input type="tel" id="fPhone" autocomplete="tel" placeholder="e.g. 012-345 6789" required></label>
+              </div>
+              <label>Email address<input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com" required></label>
+            </fieldset>
+
+            <fieldset class="co-card">
+              <legend>2. Shipping address</legend>
+              <label>Address line 1<input type="text" id="fAddr1" autocomplete="address-line1" placeholder="Unit / house no., street name" required></label>
+              <label>Address line 2 <small>(optional)</small><input type="text" id="fAddr2" autocomplete="address-line2" placeholder="Taman, apartment, building"></label>
+              <div class="f-row three">
+                <label>Postcode<input type="text" id="fPost" inputmode="numeric" maxlength="5" placeholder="50450" required></label>
+                <label>City<input type="text" id="fCity" autocomplete="address-level2" placeholder="Kuala Lumpur" required></label>
+                <label>State
+                  <select id="fState" required>
+                    <option value="">Select state</option>
+                    <option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Labuan</option><option>W.P. Putrajaya</option>
+                  </select>
+                </label>
+              </div>
+              <label>Delivery note <small>(optional)</small><input type="text" id="fNote" placeholder="Guard house, leave with neighbour, etc."></label>
+            </fieldset>
+
+            <fieldset class="co-card">
+              <legend>3. Payment method</legend>
+              <div class="pay-methods" id="payMethods">
+                <label class="pay-opt"><input type="radio" name="pay" value="fpx" checked><span><strong>FPX Online Banking</strong><small>Pay directly from your bank account</small></span></label>
+                <label class="pay-opt"><input type="radio" name="pay" value="duitnow"><span><strong>DuitNow QR</strong><small>Scan with any banking or e-wallet app</small></span></label>
+                <label class="pay-opt"><input type="radio" name="pay" value="ewallet"><span><strong>E-Wallet</strong><small>Touch 'n Go, GrabPay, ShopeePay, Boost</small></span></label>
+              </div>
+              <div class="pay-panel" id="payPanel"></div>
+            </fieldset>
+          </div>
+
+          <aside class="co-summary">
+            <h3>Order summary</h3>
+            <div id="coItems"></div>
+            <div class="sum-row"><span>Subtotal</span><span id="coSub"></span></div>
+            <div class="sum-row"><span>Shipping</span><span id="coShip"></span></div>
+            <div class="sum-row grand"><span>Total (MYR)</span><strong id="coTotal"></strong></div>
+            <p class="ship-hint" id="shipHint"></p>
+            <button class="btn btn-primary full" type="submit" id="placeBtn">Place order</button>
+            <p class="secure">🔒 Demo checkout — no real payment is taken.</p>
+          </aside>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick view modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

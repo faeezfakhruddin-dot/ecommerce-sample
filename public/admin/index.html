@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard — Arqsyah Clothing</title>
+  <meta name="description" content="Back-office for managing products, stock, orders and customers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Sign in -->
+  <section class="login" id="login" hidden>
+    <form class="login-card" id="loginForm">
+      <div class="brand big">Arqsyah <em>Admin</em></div>
+      <h1>Sign in to your dashboard</h1>
+      <p class="muted">Manage products, stock, orders and your website content.</p>
+      <label>Username<input id="loginUser" autocomplete="username" value="admin" required></label>
+      <label>Password<input id="loginPass" type="password" autocomplete="current-password" required autofocus></label>
+      <p class="form-error" id="loginError" hidden></p>
+      <button class="btn primary full" type="submit" id="loginBtn">Sign in</button>
+      <a class="muted small center" href="/">← Back to the store</a>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <aside class="side" id="side">
+      <div class="brand">Arqsyah <em>Admin</em></div>
+      <nav class="nav" id="nav">
+        <a href="#/dashboard" data-page="dashboard"><i>▦</i>Dashboard</a>
+        <a href="#/products" data-page="products"><i>◫</i>Products</a>
+        <a href="#/orders" data-page="orders"><i>☰</i>Orders <span class="nav-badge" id="navOrders" hidden>0</span></a>
+        <a href="#/customers" data-page="customers"><i>☺</i>Customers</a>
+        <a href="#/settings" data-page="settings"><i>⚙</i>Website &amp; Settings</a>
+      </nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" rel="noopener">View storefront ↗</a>
+        <button id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+        <h1 id="pageTitle">Dashboard</h1>
+        <a class="btn ghost small" href="/" target="_blank" rel="noopener">View store ↗</a>
+      </header>
+      <div class="warn" id="warn" hidden></div>
+      <main id="view" class="view"></main>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="panel" id="panel" aria-label="Order details"></aside>
+  <div class="amodal" id="modal"><div class="amodal-box" id="modalBox"></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

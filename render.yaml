@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: arqsyah-clothing
+    runtime: node
+    plan: free
+    buildCommand: echo "No dependencies to install"
+    startCommand: node server.js
+    healthCheckPath: /api/store
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: ADMIN_PASSWORD
+        sync: false
